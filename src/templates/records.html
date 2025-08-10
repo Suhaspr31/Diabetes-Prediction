@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+{% block content %}
+<h3>Past Prediction Records</h3>
+<p>List of previously processed prediction files:</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>File Name</th>
+            <th>Records</th>
+            <th>Download</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for record in records %}
+        <tr>
+            <td>{{ record.date }}</td>
+            <td>{{ record.filename }}</td>
+            <td>{{ record.count }}</td>
+            <td>
+                <a href="{{ url_for('download_file', filename=record.filename) }}" class="btn btn-primary btn-sm">
+                    Download
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card p-4">
+    <h2 class="text-center mb-4">Upload Patient Data</h2>
+    <form action="/predict" method="POST" enctype="multipart/form-data" class="text-center">
+        <p class="text-muted">Upload a CSV file with patient details to predict diabetes risk.</p>
+        <input type="file" class="form-control mb-3" name="file" accept=".csv" required>
+        <button type="submit" class="btn btn-custom px-4">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <div class="alert alert-info text-center mt-4">
+            <h4>{{ prediction_text }}</h4>
+            {% if download_link %}
+                 <a href="{{ url_for('download_file', filename=download_link) }}" class="btn btn-success mt-2">Download Results CSV</a>
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
