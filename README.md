@@ -3,7 +3,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11+-blue?style=for-the-badge&logo=python" alt="Python">
   <img src="https://img.shields.io/badge/Flask-3.0.0-green?style=for-the-badge&logo=flask" alt="Flask">
-  <img src="https://img.shields.io/badge/XGBoost-2.0.3-orange" alt="XGBoost">
+  <img src="https://img.shields.io/badge/XGBoost-2.0.3-orange?style=for-the-badge&logo=xgboost" alt="XGBoost">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License">
 </p>
 
