@@ -4,11 +4,14 @@ import pandas as pd
 from flask import Flask, render_template, request, redirect, send_file
 from datetime import datetime
 
-app = Flask(__name__, template_folder='templates')
+# Base directory (project root)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+app = Flask(__name__, template_folder=os.path.join(os.path.dirname(__file__), 'templates'))
 
 # Load scaler and model
-scaler = joblib.load(os.path.join("models", "scaler.pkl"))
-model = joblib.load(os.path.join("models", "best_model.pkl"))
+scaler = joblib.load(os.path.join(BASE_DIR, "models", "scaler.pkl"))
+model = joblib.load(os.path.join(BASE_DIR, "models", "best_model.pkl"))
 
 # Feature order (must match training data)
 FEATURES = [
@@ -21,9 +24,6 @@ FEATURES = [
     "DiabetesPedigreeFunction",
     "Age"
 ]
-
-# Folder to store all predictions
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PREDICTIONS_FOLDER = os.path.join(BASE_DIR, "results")
 os.makedirs(PREDICTIONS_FOLDER, exist_ok=True)
 
@@ -111,4 +111,6 @@ def download_file(filename):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5001)
+
+    

@@ -15,7 +15,10 @@ from sklearn.metrics import accuracy_score, classification_report, confusion_mat
 # ======================
 # 1. Load Dataset
 # ======================
-DATA_PATH = os.path.join("data", "diabetes.csv")
+# Base directory (project root)
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA_PATH = os.path.join(BASE_DIR, "data", "diabetes.csv")
+
 df = pd.read_csv(DATA_PATH)
 
 print("Dataset Loaded ✅")
@@ -40,8 +43,8 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
 # Save the scaler for later use in Flask app
-os.makedirs("models", exist_ok=True)
-joblib.dump(scaler, os.path.join("models", "scaler.pkl"))
+os.makedirs(os.path.join(BASE_DIR, "models"), exist_ok=True)
+joblib.dump(scaler, os.path.join(BASE_DIR, "models", "scaler.pkl"))
 
 # Train-test split
 X_train, X_test, y_train, y_test = train_test_split(X_scaled, y, test_size=0.2, random_state=42)
@@ -88,13 +91,13 @@ for name, model in models.items():
         best_model = model
 
 # Save best model
-joblib.dump(best_model, os.path.join("models", "best_model.pkl"))
+joblib.dump(best_model, os.path.join(BASE_DIR, "models", "best_model.pkl"))
 print(f"\nBest model saved: {type(best_model).__name__} ✅ with accuracy {best_score:.4f}")
 
 # ======================
 # 5. Feature Importance Visualization
 # ======================
-os.makedirs("reports", exist_ok=True)
+os.makedirs(os.path.join(BASE_DIR, "reports"), exist_ok=True)
 
 if hasattr(best_model, "feature_importances_"):
     importances = best_model.feature_importances_
@@ -102,7 +105,7 @@ if hasattr(best_model, "feature_importances_"):
     sns.barplot(x=importances, y=features)
     plt.title("Feature Importance")
     plt.tight_layout()
-    plt.savefig(os.path.join("reports", "feature_importance.png"))
+    plt.savefig(os.path.join(BASE_DIR, "reports", "feature_importance.png"))
     plt.show()
 
 # Confusion Matrix
@@ -111,13 +114,13 @@ sns.heatmap(cm, annot=True, fmt="d", cmap="Blues")
 plt.title("Confusion Matrix")
 plt.xlabel("Predicted")
 plt.ylabel("Actual")
-plt.savefig(os.path.join("reports", "confusion_matrix.png"))
+plt.savefig(os.path.join(BASE_DIR, "reports", "confusion_matrix.png"))
 plt.show()
 
 # ======================
 # 6. Save CSV Template for Users
 # ======================
-template_path = os.path.join("data", "prediction_template.csv")
+template_path = os.path.join(BASE_DIR, "data", "prediction_template.csv")
 template_df = pd.DataFrame(columns=X.columns)
 
 # Add example row (optional)
